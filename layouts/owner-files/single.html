@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="owner-sheet">
+<p class="eyebrow">NS-X.net / {{ .Params.kicker }}</p>
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ with .Params.fields }}
+<div class="intake-fields">
+{{ range . }}<label>{{ . }}<textarea rows="2" autocomplete="off"></textarea></label>{{ end }}
+</div>
+{{ end }}
+<button type="button" class="owner-print" onclick="window.print()">Print or save PDF</button>
+</article>
+{{ end }}
