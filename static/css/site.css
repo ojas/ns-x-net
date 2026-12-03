@@ -54,3 +54,36 @@ main>article.gift-shop{max-width:none}
 .shop-note a{font-size:.8rem}
 @media(max-width:760px){.shop-hero{grid-template-columns:1fr}.shop-hero-art{max-height:290px}.shop-hero-art svg{height:100%;max-height:290px}.shop-introduction{grid-template-columns:1fr;gap:.8rem;padding:1.5rem 0}.shop-introduction>div:first-child{border-right:0}.shop-collection{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1rem}}
 @media(max-width:380px){.shop-collection{grid-template-columns:1fr}}
+
+/* Owner worksheets use the same sections on screen and on paper. */
+.owner-sheet{max-width:78ch;margin:auto}
+.owner-sheet h2{font-family:Georgia,serif;font-weight:normal;font-size:2rem;border-top:1px solid var(--ink);padding-top:.55em}
+.owner-sheet table{width:100%;border-collapse:collapse;font-size:.92em}
+.owner-sheet td,.owner-sheet th{vertical-align:top;text-align:left;padding:.55em .45em;border-bottom:1px solid var(--line)}
+.owner-sheet th{color:var(--red)}
+.intake-fields{display:grid;gap:.7em}
+.intake-fields label{font-weight:600}
+.intake-fields textarea{display:block;width:100%;margin-top:.2em;padding:.3em;font:inherit;background:white;border:1px solid var(--line)}
+.owner-print{margin-top:1.4rem;font:inherit;padding:.4em .85em;cursor:pointer}
+@media print{
+ @page owner-file{
+  size:letter;margin:.7in .78in;
+  @bottom-left{content:"NS-X.NET   /   OWNER FILES";font:8pt monospace;color:#625e5b}
+  @bottom-right{content:counter(page) " / " counter(pages);font:8pt monospace;color:#625e5b}
+ }
+ body:has(.owner-sheet){page:owner-file}
+ .owner-print{display:none}
+ body:has(.owner-sheet){background:white;padding:0;color:#171717;font:11.5pt/1.4 Arial,sans-serif}
+ body:has(.owner-sheet) :is(.site-header,.site-announcement,footer){display:none}
+ main:has(.owner-sheet){padding:0}
+ .owner-sheet{max-width:none!important}
+ .owner-sheet h1{font:normal 29pt Georgia,serif;margin:4pt 0 8pt}
+ .owner-sheet h2{break-before:page;font-size:22pt;margin:0 0 9pt}
+ .owner-sheet h2:first-of-type{break-before:auto}
+ .owner-sheet h3{margin:14pt 0 4pt}
+ .owner-sheet p{margin:5pt 0 9pt}
+ .owner-sheet tr,.intake-fields label{break-inside:avoid}
+ .intake-fields{gap:4pt}
+ .intake-fields label{font-size:9pt}
+ .intake-fields textarea{height:27pt;resize:none}
+}
